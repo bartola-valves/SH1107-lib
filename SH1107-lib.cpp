@@ -2,6 +2,14 @@
 #include "pico/stdlib.h"
 #include "SH1107.h"
 
+// my Aliexpress SH1107 OLED display test
+// Example url: https://www.aliexpress.com/item/4000049991220.html?spm=a2g0o.order_list.order_list_main.22.79db1802WQlp6D
+// Address is 0x3C
+// Connected UART on pins 0 and 1
+// SDA on pin 8, SCL on pin 9
+// VCC from Raspberry Pi Pico 3.3V pin
+// GND from Raspberry Pi Pico GND pin
+
 int main()
 {
     stdio_init_all();

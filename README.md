@@ -2,6 +2,11 @@
 
 A comprehensive C++ library for controlling SH1107 OLED displays with the Raspberry Pi Pico using I2C communication.
 
+An example of the Aliexpress module here: 
+
+https://www.aliexpress.com/item/4000049991220.html?spm=a2g0o.order_list.order_list_main.22.79db1802WQlp6D
+
+
 ## Features
 
 - **Easy to use C++ class interface**
