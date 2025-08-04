@@ -33,15 +33,15 @@ project(SH1107-lib C CXX ASM)
 # Initialise the Raspberry Pi Pico SDK
 pico_sdk_init()
 
-# Add executable. Default name is the project name, version 0.1
-
-add_executable(SH1107-lib SH1107-lib.cpp )
+# Add executable. Include both the main file and the library implementation
+add_executable(SH1107-lib SH1107-lib.cpp SH1107.cpp)
 
 pico_set_program_name(SH1107-lib "SH1107-lib")
 pico_set_program_version(SH1107-lib "0.1")
 
 # Modify the below lines to enable/disable output over UART/USB
-pico_enable_stdio_uart(SH1107-lib 0)
+# Disable USB, enable only UART
+pico_enable_stdio_uart(SH1107-lib 1)
 pico_enable_stdio_usb(SH1107-lib 0)
 
 # Add the standard library to the build
@@ -49,10 +49,7 @@ target_link_libraries(SH1107-lib
         pico_stdlib
         hardware_i2c)
 
-# Add the standard include files to the build
-target_include_directories(SH1107-lib PRIVATE
-        ${CMAKE_CURRENT_LIST_DIR}
-)
-
 pico_add_extra_outputs(SH1107-lib)
+
+
 
